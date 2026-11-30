@@ -121,6 +121,7 @@
         "codescene__analyze_change_set": {},
         "codescene__code_health_refactoring_business_case": {},
         "codescene__get_config": {},
+        "codescene__rules_config_list_thresholds": {},
         "codescene__code_ownership_for_path": {},
         "chiasmus__chiasmus_graph": {},
         "chiasmus__chiasmus_map": {},
