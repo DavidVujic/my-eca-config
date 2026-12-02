@@ -43,7 +43,7 @@
             }
           }
         },
-        "gemini-4-argon": {
+        "gemini-4-neon": {
           "extraPayload": {
             "extra_body": {
               "google": {
