@@ -140,7 +140,12 @@
       "deny": {
         "eca__read_file": {
           "argsMatchers": {
-            "path": [".*/\\.env$", ".*/secrets\\.env$"]
+            "path": [
+                ".*/\\.env$",
+                ".*/secrets\\.env$",
+                ".*/\\.netrc$",
+                ".*/db\\.transit\\.json$"
+            ]
           }
         }
       }
