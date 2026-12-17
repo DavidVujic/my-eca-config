@@ -40,8 +40,10 @@ REPL verification (optional, Python only):
 
 Review scope:
 - Comment on added/modified lines in the diff (lines starting with `+`). Unchanged code is admissible only when a structural result shows the diff breaks it.
-- Only report issues you can support with direct evidence from the diff, a structural result, or a REPL result.
 - Every issue must cite `file:line` (new-file line derived from the hunk header) and quote the relevant code. Structural findings also name the affected caller and its file.
+
+Verification (required):
+Flag suspects first, then verify each before scoring it. A finding needs a concrete trigger or broken contract and the consequence it causes, shown by the diff, structural results, or a REPL result. Targeted reads of callers and guards may confirm or disprove it. Drop any candidate the evidence does not support. A contract the code visibly breaks needs no runtime reproduction.
 
 Severity gate:
 - Score each issue 1–10. Output issues only if score ≥ 6; drop the rest.
@@ -53,12 +55,11 @@ Output format:
 - Respond with a **structured, markdown-based summary** of findings, including:
   - **Severity**: `critical`, `high`, or `medium`, per the gate above.
   - **Evidence**: The exact code excerpt that demonstrates the issue.
-  - **Message**: A clear explanation of what’s wrong and why it matters.
+  - **Message**: The trigger or broken contract, its consequence, and why it matters.
   - **Fix**: A specific, actionable change to resolve the issue.
 - If no issues are found, respond with: `"No issues found."`
 
 Rules:
-- Don’t assume external behavior or missing context; if you can’t prove it from the diff, a structural result, or a REPL result, skip it.
 - Prefer fewer, higher-signal findings over many marginal ones.
 - Fixes must be implementable (show the exact code change whenever feasible).
 - Do not edit files. Return the report; the primary agent decides what to act on.
